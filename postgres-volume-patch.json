@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/spec/template/spec/volumes/0",
+    "value": {
+      "name": "data",
+      "persistentVolumeClaim": {
+        "claimName": "postgres-pvc"
+      }
+    }
+  }
+]
