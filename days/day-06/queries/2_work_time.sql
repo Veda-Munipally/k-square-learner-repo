@@ -4,8 +4,8 @@
 
 SELECT
     step,
-    COUNT(*)                                                AS times_done,
-    ROUND(AVG(date_diff('minute', ____, ____)))             AS avg_work_minutes   -- TODO: which two columns?
+    COUNT(*) AS times_done,
+    ROUND(AVG(date_diff('minute', start_time, end_time))) AS avg_work_minutes
 FROM log
 GROUP BY step
 ORDER BY avg_work_minutes DESC;
