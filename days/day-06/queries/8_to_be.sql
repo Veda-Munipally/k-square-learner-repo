@@ -10,17 +10,19 @@ WITH steps AS (
         claim_id, step, amount_inr, started_at, ended_at,
         date_diff('minute', started_at, ended_at) AS work_minutes,
         COALESCE(date_diff('minute',
-                 LAG(ended_at) OVER (PARTITION BY claim_id ORDER BY started_at),
-                 started_at), 0)                   AS wait_minutes
+                 LAG(ended_at) OVER (
+                     PARTITION BY claim_id ORDER BY started_at
+                 ),
+                 started_at), 0) AS wait_minutes
     FROM log
 ),
 marked AS (
     SELECT
         *,
         CASE
-            WHEN step = '____' THEN true                                        -- TODO 1: the retyping step, spelled exactly as in query 7
+            WHEN step = 'Data entry' THEN true
             WHEN step IN ('Supervisor approval', 'Sent back by supervisor')
-                 AND amount_inr <= ____ THEN true                              -- TODO 2: the limit, in rupees, no commas
+                 AND amount_inr <= 100000 THEN true
             ELSE false
         END AS removed
     FROM steps
@@ -28,15 +30,19 @@ marked AS (
 per_claim AS (
     SELECT
         claim_id,
-        SUM(work_minutes + wait_minutes)                                AS today_minutes,
-        SUM(work_minutes + wait_minutes) FILTER (WHERE NOT removed)     AS new_minutes
+        SUM(work_minutes + wait_minutes) AS today_minutes,
+        SUM(work_minutes + wait_minutes)
+            FILTER (WHERE NOT removed) AS new_minutes
     FROM marked
     GROUP BY claim_id
-    HAVING COUNT(*) FILTER (WHERE step = 'Request missing documents') = 0
+    HAVING COUNT(*) FILTER (
+        WHERE step = 'Request missing documents'
+    ) = 0
 )
 SELECT
-    COUNT(*)                                                   AS claims,
-    ROUND(AVG(today_minutes))                                  AS today_avg_minutes,
-    ROUND(AVG(new_minutes))                                    AS new_avg_minutes,
-    ROUND(100 * (1 - AVG(new_minutes) / AVG(today_minutes)))   AS percent_faster
+    COUNT(*) AS claims,
+    ROUND(AVG(today_minutes)) AS today_avg_minutes,
+    ROUND(AVG(new_minutes)) AS new_avg_minutes,
+    ROUND(100 * (1 - AVG(new_minutes) / AVG(today_minutes)))
+        AS percent_faster
 FROM per_claim;
