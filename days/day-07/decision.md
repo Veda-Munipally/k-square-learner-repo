@@ -3,22 +3,35 @@
 Write this for the COO. She has five minutes. Start with the answer.
 
 1. **My recommendation (one word: commit, change or stop), and the reason in one sentence:**
+Change — Try out the prototype with actual claim handlers rather than implementing it without testing, since the revised C-1204 test passed, but the process still needs to be validated.
 
-2. **What the handler showed us:** two things that worked, and the one that must change first.
+2. **What the handler showed us:** 
+Two things that work well:
+
+The claims inbox gives priority to claims that are fully filled out and have been waiting the longest for processing.
+
+The revised C-1204 form highlights the difference of ₹14,650 between the AI draft and the hospital bill as being unresolved.
+
+One thing that must be changed first:
+
+The system must ensure that claims above ₹1 lakh are referred to the supervisor, and that those lacking necessary documents are not approved.
 
 3. **Three checks before we spend money** (answer each in one line, or write who you would ask)
-   - Is faster claims handling one of the company's top 5 priorities?
-   - Can the COO approve what we need, such as the new supervisor rule, or is it someone else's decision?
-   - Are we fixing the real bottleneck, the part that slows everything down? (Day 6: how much of the time is work, and how much is waiting?)
+Is faster claims processing one of the top five priorities of the company? Verify this against the business priorities of Meridian Mutual from the COO.
 
+Can the COO make the necessary approvals? Check from the COO who is authorized to approve the supervisor policy as well as process changes.
+
+Are we addressing the real bottleneck? Day 6 takes 193 minutes for processing each claim without missing documents, with 135 minutes of work plus wait time after implementing the process change; verify the ratio of work vs. wait from the Day 6 log before investment.
 4. **The outcome statement.** Fill in: *Reduce* ____ *from* ____ *to* ____ *for* ____ *by* ____ *, without* ____.
 
-   Help with the numbers, from your Day 6 log, for claims without missing documents:
-   - Today: 193 minutes.
-   - No retyping: 17 minutes less.
-   - No supervisor on claims of Rs 1 lakh or less: about 41 minutes less on average (about 49 minutes on 131 of the 156 claims).
-   - 193 - 17 - 41 = about **135 minutes**. A careful promise leaves a little room.
+Cut down the processing time of claims without missing documents from 193 minutes to 140 minutes for claims without missing documents by 31st March 2027 without overlooking the requirement of checking for documents, verifying the bill, and gaining supervisor’s approval.
 
-5. **What the first real version must do:** three rules from your feedback log (one if you are short of time).
+5. **What the first real version must do:** 
+Prepare for assessment claims in waiting time order, starting from the oldest completed claim.
 
-6. **What is not built yet:** what the prototype only pretends to do.
+AI-identified amounts should be compared to the original customer documents, and any errors noted while the amounts should remain unverified until verification by human personnel.
+
+Ensure that there is no approval when the required documentation is missing, and all claims above ₹1 lakh should go through supervisor approval.
+
+6. **What is not built yet:** 
+Although the prototype shows how the screens will work and what process looks like, it doesn’t mean that the process works for the real cases, for the company databases and for the real claim handlers. The prototype shows AI draft generation and discrepancies warning, but not that it is a reliable process for verification of the documents. The process needs validation before deployment.
