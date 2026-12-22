@@ -8,12 +8,20 @@ WITH steps AS (
         step,
         started_at,
         ended_at,
+<<<<<<< Updated upstream
         LAG(ended_at) OVER (PARTITION BY claim_id ORDER BY started_at) AS previous_step_ended
+=======
+        LAG(ended_at) OVER (
+            PARTITION BY claim_id
+            ORDER BY started_at
+        ) AS previous_step_ended
+>>>>>>> Stashed changes
     FROM log
 )
 SELECT
     step,
-    ROUND(AVG(date_diff('minute', previous_step_ended, started_at))) AS avg_wait_before_minutes
+    ROUND(AVG(date_diff('minute', previous_step_ended, started_at)))
+        AS avg_wait_before_minutes
 FROM steps
 WHERE previous_step_ended IS NOT NULL
 GROUP BY step
