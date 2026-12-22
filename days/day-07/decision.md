@@ -22,7 +22,7 @@ Is faster claims processing one of the top five priorities of the company? Verif
 Can the COO make the necessary approvals? Check from the COO who is authorized to approve the supervisor policy as well as process changes.
 
 Are we addressing the real bottleneck? Day 6 takes 193 minutes for processing each claim without missing documents, with 135 minutes of work plus wait time after implementing the process change; verify the ratio of work vs. wait from the Day 6 log before investment.
-4. **The outcome statement.** Fill in: *Reduce* ____ *from* ____ *to* ____ *for* ____ *by* ____ *, without* ____.
+4. **The outcome statement.** Fill in: Reduce the average total processing time from 193 minutes to 135 minutes for claims without missing documents by 31 March 2027, without bypassing required document checks, bill verification, or supervisor approval rules.
 
 Cut down the processing time of claims without missing documents from 193 minutes to 140 minutes for claims without missing documents by 31st March 2027 without overlooking the requirement of checking for documents, verifying the bill, and gaining supervisor’s approval.
 
