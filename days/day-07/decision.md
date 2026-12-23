@@ -1,24 +1,23 @@
-# Decision: commit, change or stop
+# Decision: commit, change or stop (one good answer)
 
-Write this for the COO. She has five minutes. Start with the answer.
+Other answers can be right too, if the reasons are clear.
 
-1. **My recommendation (one word: commit, change or stop), and the reason in one sentence:**
+1. **Recommendation: commit** to a first real version, because the handler said she would use it once three things are fixed, and all three are small.
 
-2. **What the handler showed us:** two things that worked, and the one that must change first.
+2. **What the handler showed us.** Worked: one short summary for each claim, and a single place to decide. Must change first: she has to see the bill next to the AI's summary.
 
-3. **Three checks before we spend money** (answer each in one line, or write who you would ask)
-   - Is faster claims handling one of the company's top 5 priorities?
-   - Can the COO approve what we need, such as the new supervisor rule, or is it someone else's decision?
-   - Are we fixing the real bottleneck, the part that slows everything down? (Day 6: how much of the time is work, and how much is waiting?)
+3. **Three checks before we spend money**
+   - Top 5 priority? We ask the COO where claims time sits on this year's list, and who else is waiting for it.
+   - Can she approve it? The screens, yes. The supervisor rule also needs the auditor, because the habit started after the 2023 audit.
+   - The real bottleneck? Yes. 60% of a claim's time is waiting, and this plan removes waiting.
 
-4. **The outcome statement.** Fill in: *Reduce* ____ *from* ____ *to* ____ *for* ____ *by* ____ *, without* ____.
+4. **The outcome statement.** Reduce the average time from claim received to customer letter from 193 minutes to 140 minutes, for claims without missing documents, for Meridian's claims handlers, within 8 weeks of going live, without any claim being approved before a person has checked the documents.
 
-   Help with the numbers, from your Day 6 log, for claims without missing documents:
-   - Today: 193 minutes.
-   - No retyping: 17 minutes less.
-   - No supervisor on claims of Rs 1 lakh or less: about 41 minutes less on average (about 49 minutes on 131 of the 156 claims).
-   - 193 - 17 - 41 = about **135 minutes**. A careful promise leaves a little room.
+   The sum: 193 - 17 (no retyping) - 41 (no supervisor on small claims) = about 135. We promise 140 to leave room. The 41 minutes need the auditor to agree to the supervisor rule.
 
-5. **What the first real version must do:** three rules from your feedback log (one if you are short of time).
+5. **What the first real version must do**
+   - Show ready claims first, with the longest wait on top.
+   - Show the amount claimed, the amount on the bill and the documents on one screen.
+   - Let the status decide the buttons. Above Rs 1 lakh, approval always goes to the supervisor.
 
-6. **What is not built yet:** what the prototype only pretends to do.
+6. **What is not built yet.** The claims are made up, nothing is saved, the AI answers were prepared in advance, there is no login, and no payment is sent. The screens are not connected to ClaimDesk or to the policy system.
